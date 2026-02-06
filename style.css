@@ -1,0 +1,198 @@
+/* Full-page heart background */
+.background-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+/* Heart shape */
+.background-hearts .heart {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #e91e63;
+  transform: rotate(45deg);
+  opacity: 0.4;
+  border-radius: 2px;
+  animation-name: floatUp;
+  animation-iteration-count: infinite;
+}
+
+.background-hearts .heart::before,
+.background-hearts .heart::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: #e91e63;
+  border-radius: 50%;
+}
+
+.background-hearts .heart::before {
+  top: -5px;
+  left: 0;
+}
+
+.background-hearts .heart::after {
+  left: 5px;
+  top: 0;
+}
+
+/* Floating animation */
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(45deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Body & Card */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  max-width: 400px;
+  position: relative;
+  z-index: 1; /* above hearts */
+}
+
+/* Headings & subtitle */
+h1 {
+  font-family: 'Pacifico', cursive;
+  color: #e91e63;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 14px;
+}
+
+/* Buttons */
+.buttons {
+  margin-top: 25px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 15px rgba(233,30,99,0.5);
+}
+
+#yesBtn, #confirmBtn {
+  background: #e91e63;
+  color: white;
+}
+
+#noBtn {
+  background: #ddd;
+}
+
+/* Inputs */
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin: 8px 0;
+  width: 80%;
+  text-align: center;
+}
+
+/* Hidden sections */
+.hidden {
+  display: none;
+}
+
+/* Loader */
+.loader {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #e91e63;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 15px auto;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* Final image animation */
+.cute-img {
+  width: 200px;
+  margin-top: 15px;
+  border-radius: 15px;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Final text fonts */
+.final-title {
+  font-family: 'Pacifico', cursive;
+  color: #e91e63;
+}
+
+.final-text {
+  font-family: 'Poppins', sans-serif;
+  color: #555;
+  margin-top: 10px;
+}
+
+/* Z-index to keep content above hearts */
+#final h2,
+#final p,
+#final img {
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating hearts inside final card */
+.hearts-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hearts-container .heart {
+  opacity: 0.5;
+}

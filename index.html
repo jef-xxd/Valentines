@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background hearts container -->
+  <div class="background-hearts"></div>
+
+  <div class="card">
+
+    <!-- STEP 1: Yes / No -->
+    <div id="step1">
+      <h1>Will you be my Valentine?</h1>
+      <p class="subtitle">I was wondering if you'd like to spend Valentine’s Day with me</p>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Inputs -->
+    <div id="step2" class="hidden">
+      <h2>Great! Let's plan our date</h2>
+
+      <p>What time should we meet?</p>
+      <input type="time" id="time">
+
+      <p>Where do you want to eat?</p>
+      <input type="text" id="placeEat" placeholder="Restaurant / Cafe">
+
+      <p>Where do you want to spend the rest of the day?</p>
+      <input type="text" id="placeDay" placeholder="Park / Mall / Beach">
+
+      <p>What flowers do you like?</p>
+      <input type="text" id="flowers" placeholder="Roses / Tulips / Lilies">
+
+      <br>
+      <button id="confirmBtn">Confirm</button>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loading" class="hidden">
+      <div class="loader"></div>
+      <p>Planning something special for us...</p>
+    </div>
+
+    <!-- STEP 3: Final Message -->
+    <div id="final" class="hidden">
+      <div class="hearts-container"></div>
+      <h2 class="final-title">It’s a date!</h2>
+      <p id="finalText" class="final-text"></p>
+      <img src="cute.jpg" class="cute-img" alt="Cute Valentine">
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
